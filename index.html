@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BECARIO EXPRESS - Extensión España</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #c62d42 0%, #ffd700 50%, #c62d42 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slide h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #FFF;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #FFE4B5;
+        }
+
+        .slide h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #F5DEB3;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .slide ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #FFD700;
+        }
+
+        .spain-highlight {
+            background: rgba(198, 45, 66, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #c62d42;
+        }
+
+        .bad-example {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #FF4444;
+        }
+
+        .good-example {
+            background: rgba(0, 255, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #44FF44;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(45deg, #c62d42, #FFD700);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #000;
+        }
+
+        .checklist {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .timeline-date {
+            background: #c62d42;
+            color: #FFF;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin-right: 15px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .cv-template {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .email-template {
+            background: rgba(198, 45, 66, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #c62d42;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stats-box {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .beca-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .beca-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .beca-detail {
+            margin: 5px 0;
+        }
+
+        .intro-slide {
+            background: linear-gradient(135deg, #c62d42 0%, #ffd700 50%, #c62d42 100%);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-main {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #FFD700, #FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #FFF;
+        }
+
+        .instructor {
+            font-size: 1.5rem;
+            color: #FFE4B5;
+            margin-top: 30px;
+        }
+
+        .spain-flag {
+            font-size: 2em;
+            margin: 0 10px;
+        }
+
+        .success-case {
+            background: rgba(0, 255, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #44FF44;
+        }
+
+        .error-case {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #FF4444;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+            
+            .slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.6rem;
+            }
+            
+            .slide p, .slide li {
+                font-size: 1rem;
+            }
+            
+            .stats-box {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+        </div>
+
+        <!-- Slide 1: Título -->
+        <div class="slide active intro-slide">
+            <h1 class="title-main">🇪🇸 BECARIO EXPRESS: EXTENSIÓN ESPAÑA</h1>
+            <h2 class="subtitle">Documentos que VENDEN para Becas Españolas</h2>
+            <h3 class="subtitle">MASTERCLASS EXCLUSIVA</h3>
+            <div class="highlight">
+                <p><span class="emoji">📅</span><strong>1 de Agosto 2025 | 8:00 PM | 45 minutos intensivos</strong></p>
+            </div>
+            <p class="instructor"><span class="emoji">👩‍🏫</span><strong>Ariana Renatta</strong> - 360+ estudiantes latinoamericanos becados exitosamente</p>
+        </div>
+
+        <!-- Slide 2: Bienvenida -->
+        <div class="slide">
+            <h1><span class="emoji">🔥</span>BIENVENIDOS A LA EXTENSIÓN ESPAÑOLA</h1>
+            
+            <p>¡Hola becarios que ya dominan la fórmula IMPACTO! Esta clase es para ustedes que ya saben crear documentos ganadores y ahora quieren <strong>ESPECIALIZARSE</strong> en el mercado español.</p>
+            
+            <div class="spain-highlight">
+                <h3>España tiene <strong>particularidades únicas</strong> que el 95% de latinos desconoce. Hoy las dominamos.</h3>
+            </div>
+
+            <div class="highlight">
+                <h3>VERIFICACIÓN RÁPIDA:</h3>
+                <div class="checklist">
+                    <p><input type="checkbox"> ¿Ya optimizaste tu CV con técnicas de Clase 2?</p>
+                    <p><input type="checkbox"> ¿Ya escribiste tu introducción magnética?</p>
+                    <p><input type="checkbox"> ¿Ya contactaste recomendadores?</p>
+                </div>
+            </div>
+            
+            <div class="error-case">
+                <p><strong>Si NO completaste esto,</strong> primero completa Clase 2. Esta extensión es para <strong>AVANZADOS</strong>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Objetivo -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>OBJETIVO EXTENSIÓN ESPAÑA (45 minutos)</h1>
+            
+            <div class="formula-box">
+                <h2>Al finalizar tendrás:</h2>
+            </div>
+            
+            <ul>
+                <li><span class="emoji">✅</span><strong>CV adaptado específicamente</strong> para evaluadores españoles</li>
+                <li><span class="emoji">✅</span><strong>Carta personalizada</strong> usando códigos culturales españoles</li>
+                <li><span class="emoji">✅</span><strong>12 becas españolas específicas</strong> con documentos exactos</li>
+                <li><span class="emoji">✅</span><strong>Estrategia de contactos español</strong> que FUNCIONA</li>
+                <li><span class="emoji">✅</span><strong>Cronograma optimizado</strong> para ciclo académico español</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: La Realidad Española -->
+        <div class="slide">
+            <h1><span class="emoji">🇪🇸</span>LA REALIDAD ESPAÑOLA QUE DEBES CONOCER</h1>
+            
+            <div class="spain-highlight">
+                <h3><span class="emoji">🏛️</span>SISTEMA ACADÉMICO ESPAÑOL:</h3>
+                <ul>
+                    <li><strong>Año académico:</strong> Septiembre-Junio (vs. Agosto-Mayo EE.UU.)</li>
+                    <li><strong>Convocatorias:</strong> Diciembre-Marzo principalmente</li>
+                    <li><strong>Evaluación:</strong> 60% académico + 40% perfil (vs. 50/50 otros países)</li>
+                    <li><strong>Idioma:</strong> Español aceptado en 80% de programas (ventaja ENORME)</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🧠</span>MENTALIDAD EVALUADORES ESPAÑOLES:</h3>
+                <ul>
+                    <li>Valoran <strong>FORMALIDAD</strong> sobre creatividad</li>
+                    <li>Prefieren <strong>EXPERIENCIA PRÁCTICA</strong> sobre teoría</li>
+                    <li>Buscan <strong>RECIPROCIDAD</strong> (qué darás a España)</li>
+                    <li>Aprecian <strong>CONEXIONES HISTÓRICAS</strong> España-Latinoamérica</li>
+                </ul>
+            </div>
+
+            <div class="spain-highlight">
+                <h3><span class="emoji">📋</span>DOCUMENTOS ESPECÍFICOS ÚNICOS:</h3>
+                <ul>
+                    <li>Homologación de títulos (obligatoria para algunas)</li>
+                    <li>Carta de motivación en formato específico español</li>
+                    <li>CVE (Currículum Vitae Europass) para ciertas instituciones</li>
+                    <li>Certificado de español DELE/SIELE (ventaja competitiva enorme)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: CV Español -->
+        <div class="slide">
+            <h1><span class="emoji">📄</span>ADAPTACIÓN CV PARA EVALUADORES ESPAÑOLES</h1>
+            
+            <div class="highlight">
+                <h3>FORMATO ESPECÍFICO ESPAÑA:</h3>
+            </div>
+
+            <div class="cv-template">
+<strong>[NOMBRE COMPLETO] - Candidato a Beca [Nombre Específico]</strong><br>
+[Correo profesional] | [LinkedIn] | [Ciudad, País] | [+57 300 123 4567]<br><br>
+
+<strong>PERFIL PROFESIONAL</strong> (Reemplaza "Resumen Profesional")<br>
+[Área] con [X] años de experiencia en [especialización]. Especializado en [nicho específico relevante para España]. He liderado [impacto específico con números] y busco [objetivo específico] para contribuir al desarrollo de [área específica] entre España y Latinoamérica.<br><br>
+
+<strong>FORMACIÓN ACADÉMICA</strong> (Reemplaza "Educación")<br>
+Universidad [Nombre] | [Ciudad, País] | [2020-2024]<br>
+Grado en [Área] | Nota media: 8.7/10 (Sobresaliente) | Equivalencia ECTS: XXX créditos<br>
+Trabajo Final de Grado: "[Título]" | Director: Dr. [Nombre]<br><br>
+
+<strong>EXPERIENCIA PROFESIONAL</strong><br>
+[Cargo] | [Organización] | [Fechas]<br>
+• [Logro específico]: Implementé/Desarrollé/Coordiné [resultado con impacto medible]<br>
+• [Competencia española]: Colaboré con [instituciones/metodologías españolas si aplica]<br><br>
+
+<strong>COMPETENCIAS Y CERTIFICACIONES</strong><br>
+Idiomas: Español (Nativo), Inglés (C1 - IELTS 7.5/TOEFL 105)<br>
+Certificaciones: DELE C1 (2024), [Otras específicas del área]<br><br>
+
+<strong>ACTIVIDADES DE COOPERACIÓN Y VOLUNTARIADO</strong> (Sección española específica)<br>
+• [Actividad con impacto social medible]<br>
+• [Conexión España-Latinoamérica si tienes]
+            </div>
+        </div>
+
+        <!-- Slide 6: Palabras Clave Españolas -->
+        <div class="slide">
+            <h1><span class="emoji">🗝️</span>PALABRAS CLAVE ESPAÑOLAS</h1>
+            
+            <div class="formula-box">
+                <h2>Vocabulario que debes usar SIEMPRE:</h2>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-label">"Cooperación<br>España-Latinoamérica"</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">"Transferencia de<br>conocimiento"</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">"Desarrollo sostenible<br>iberoamericano"</div>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-label">"Innovación<br>social"</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">"Emprendimiento<br>social"</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">"Economía<br>circular"</div>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-label">"Digitalización"</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">"Igualdad de<br>género"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Fórmula IMPACTO España -->
+        <div class="slide">
+            <h1><span class="emoji">✍️</span>FÓRMULA IMPACTO ADAPTADA PARA ESPAÑA</h1>
+            
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>GENÉRICO:</h3>
+                <p>"Cuando vi familias celebrar agua limpia..."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ESPAÑOL:</h3>
+                <p>"Cuando vi cómo 200 familias en mi comunidad rural colombiana celebraban su primer día de agua potable, comprendí que la ingeniería trasciende la tecnología—se trata de tejer puentes de desarrollo entre Iberoamérica, tal como lo han hecho históricamente España y América Latina."</p>
+            </div>
+
+            <div class="spain-highlight">
+                <h3><span class="emoji">🎯</span>MOTIVACIÓN con Conexiones Específicas:</h3>
+                <p>"El programa de [Nombre] de la Universidad [X] representa la única oportunidad en Europa de especializarme en [área] con el enfoque iberoamericano que caracteriza el sistema académico español..."</p>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🤝</span>ALINEACIÓN con Valores Españoles:</h3>
+                <p>"La tradición española de cooperación al desarrollo en Latinoamérica, reflejada en [programa específico de la beca], se alinea perfectamente con mi visión de crear puentes tecnológicos entre nuestros países..."</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: 12 Becas Españolas -->
+        <div class="slide">
+            <h1><span class="emoji">🇪🇸</span>12 BECAS ESPAÑOLAS ESPECÍFICAS PARA LATINOS</h1>
+            
+            <div class="beca-item">
+                <div class="beca-title">🏛️ BECAS MAEC-AECID - Fecha límite: 15 febrero 2026</div>
+                <div class="beca-detail"><strong>Valor:</strong> €1,500/mes + matrícula + seguro + vuelos</div>
+                <div class="beca-detail"><strong>Ventaja latina:</strong> 60% plazas reservadas para Latinoamérica</div>
+                <div class="beca-detail"><strong>Consejo:</strong> Mencionar Objetivos Desarrollo Sostenible específicos</div>
+            </div>
+
+            <div class="beca-item">
+                <div class="beca-title">🎓 BECAS FUNDACIÓN CAROLINA - Fecha límite: 1 marzo 2026</div>
+                <div class="beca-detail"><strong>Valor:</strong> €1,200/mes + matrícula + curso español</div>
+                <div class="beca-detail"><strong>Ventaja:</strong> Red exalumnos de 40,000+ profesionales iberoamericanos</div>
+                <div class="beca-detail"><strong>Documento único:</strong> Ensayo "Mi contribución a las relaciones España-Latinoamérica"</div>
+            </div>
+
+            <div class="beca-item">
+                <div class="beca-title">🌍 PROGRAMA ERASMUS MUNDUS - Fechas límite variables</div>
+                <div class="beca-detail"><strong>Valor:</strong> €1,400/mes + matrícula completa + movilidad</div>
+                <div class="beca-detail"><strong>Ventaja única:</strong> Doble titulación europea (España + otro país UE)</div>
+            </div>
+
+            <div class="highlight">
+                <p><strong>Y 9 becas más específicas:</strong> Complutense Madrid, FPI Ministerio Ciencia, Cámara Comercio, Iberdrola, Santander, Gobierno Vasco, Xunta Galicia, Comunidad Madrid, Cataluña...</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Estrategia de Contactos y Timeline -->
+        <div class="slide">
+            <h1><span class="emoji">🤝</span>ESTRATEGIA DE CONTACTOS + CRONOGRAMA</h1>
+            
+            <div class="email-template">
+                <strong>📧 CORREO A PROFESORES ESPAÑOLES:</strong><br><br>
+                <strong>Asunto:</strong> Consulta académica desde Colombia - Maestría [Programa]<br><br>
+
+                Estimado Dr. [Apellido],<br><br>
+
+                Mi nombre es [Nombre] y soy [título] de Colombia. He seguido su investigación en [área específica], particularmente su trabajo sobre [artículo/proyecto específico]...<br><br>
+
+                Me gustaría conocer si sería posible una breve conversación de 15 minutos para entender mejor las líneas de investigación actuales del grupo.<br><br>
+
+                Saludos cordiales,<br>
+                [Tu nombre completo]
+            </div>
+
+            <div class="timeline">
+                <h3><span class="emoji">📅</span>CRONOGRAMA OPTIMIZADO CICLO ESPAÑOL:</h3>
+                <div class="timeline-item">
+                    <div class="timeline-date">Agosto 2025</div>
+                    <div>Investigar 12 becas + adaptar CV formato español + networking</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sept-Nov</div>
+                    <div>Research universidades + hacer DELE C1 + contactos profesores</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Dic-Mar 2026</div>
+                    <div>TEMPORADA ALTA: Aplicar todas las becas principales</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Abr-Ago 2026</div>
+                    <div>Resultados + preparación + viaje a España</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Casos de Éxito y Cierre -->
+        <div class="slide">
+            <h1><span class="emoji">🏆</span>CASOS DE ÉXITO + MENSAJE FINAL</h1>
+            
+            <div class="success-case">
+                <h3><span class="emoji">👨‍💼</span>Carlos M. - Colombia → Universidad Autónoma Madrid</h3>
+                <p><strong>Beca:</strong> MAEC-AECID €18,000/año | <strong>Área:</strong> Ingeniería Ambiental</p>
+                <p><strong>Clave del éxito:</strong> Conectó su proyecto de agua rural con programas cooperación española en Colombia</p>
+            </div>
+
+            <div class="success-case">
+                <h3><span class="emoji">👩‍🔬</span>María S. - Perú → Universidad Barcelona</h3>
+                <p><strong>Beca:</strong> Erasmus Mundus €25,200/año | <strong>Área:</strong> Biotecnología Marina</p>
+                <p><strong>Clave del éxito:</strong> Aprovechó conexión histórica Perú-España en investigación marina</p>
+            </div>
+
+            <div class="formula-box">
+                <h2>🚀 TU MOMENTO ESPAÑA</h2>
+                <p>Si ya dominas la fórmula IMPACTO, <strong>ESPAÑA</strong> es tu oportunidad de aplicar esas habilidades en el mercado más favorable para latinos en Europa.</p>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">📅</span>ACCIÓN INMEDIATA - PRÓXIMOS 7 DÍAS:</h3>
+                <div class="checklist">
+                    <p><input type="checkbox"> Investigar las 12 becas específicas españolas</p>
+                    <p><input type="checkbox"> Adaptar CV al formato español específico</p>
+                    <p><input type="checkbox"> Enviar correos a 3 profesores españoles</p>
+                    <p><input type="checkbox"> Registrarse para DELE C1</p>
+                </div>
+            </div>
+
+            <div class="spain-highlight">
+                <h2><span class="emoji">🏆</span>RETO ESPAÑA:</h2>
+                <p>Envía a <strong>arianarenatta2024@gmail.com</strong> tu CV adaptado formato español + carta con referencias iberoamericanas</p>
+                <p><strong>PARTICIPA POR UN ACOMPAÑAMIENTO GRATIS PARA 1 GANADOR</strong></p>
+            </div>
+
+            <div class="instructor">
+                <p><span class="emoji">🎓</span><strong>Ariana Renatta</strong> - <em>45+ Becados actualmente en España</em></p>
+                <p><strong>"España no es destino. España es el trampolín perfecto para tu carrera internacional."</strong></p>
+                <h2><span class="spain-flag">🇪🇸</span>¡Vamos por esa beca española!<span class="spain-flag">🚀</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Auto-save checkbox states
+        document.addEventListener('change', function(event) {
+            if (event.target.type === 'checkbox') {
+                localStorage.setItem(event.target.closest('.slide').querySelector('h1').textContent + '_' + event.target.nextSibling.textContent, event.target.checked);
+            }
+        });
+
+        // Load checkbox states
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                const key = checkbox.closest('.slide').querySelector('h1').textContent + '_' + checkbox.nextSibling.textContent;
+                const saved = localStorage.getItem(key);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                }
+            });
+        });
+
+        // Spain flag animation
+        setInterval(() => {
+            const flags = document.querySelectorAll('.spain-flag');
+            flags.forEach(flag => {
+                flag.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    flag.style.transform = 'scale(1)';
+                }, 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
